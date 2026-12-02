@@ -773,11 +773,10 @@ html{
         }
         .banner_content .banner_cta_secondary{
             color: $white;
-            &::after{
-                background: rgba($white, 0.6);
+            &:hover,
+            &:focus-visible{
+                color: rgba($white, 0.6);
             }
-        }
-        .banner_content .banner_cta_secondary--arrow{
             .banner_cta_arrow{
                 color: $white;
             }
@@ -952,6 +951,11 @@ html.active .home_contact{
     }
 }
 
+// "Read more" on blog cards (dark theme)
+html.active .blog_read_more{
+    color: $white;
+}
+
 // Team section text (dark theme)
 html.active .team_section{
     .team_role,
@@ -965,13 +969,17 @@ html.active .team_section{
 html.active .testimonial{
     .slide_cta .swiper-button-prev,
     .slide_cta .swiper-button-next{
-        color: rgba($white, 0.55);
+        color: $white;
         span{
             color: inherit;
         }
+        // the arrow keeps its own colour while the text fades
+        &::after{
+            background-color: $white;
+        }
         &:hover,
         &:focus-visible{
-            color: $white;
+            color: rgba($white, 0.6);
         }
     }
     .testimonial_person{

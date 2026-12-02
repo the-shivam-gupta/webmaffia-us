@@ -487,22 +487,12 @@ footer {
       position: relative;
       display: inline-block;
 
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: vw-mobile(-1.6);
-        left: 0;
-        width: 100%;
-        height: vw-mobile(0.4);
-        background: $white;
-        transform: scaleX(0);
-        transform-origin: right center;
-        transition: transform 0.45s ease-in-out;
-      }
+      // No underline: the text just gets lighter on hover.
+      transition: opacity 0.3s ease;
 
-      &:hover::after {
-        transform: scaleX(1);
-        transform-origin: left center;
+      &:hover,
+      &:focus-visible {
+        opacity: 0.5;
       }
     }
 
@@ -925,26 +915,20 @@ footer {
       display: inline-block;
     }
 
+    // No underline: the text just gets lighter on hover (also switches off the
+    // shared `.link::after` underline from home-sections.scss).
     .link {
       position: relative;
       display: inline-block;
+      transition: opacity 0.3s ease;
 
       &::after {
-        content: "";
-        position: absolute;
-        width: 100%;
-        left: 0;
-        bottom: vw(10);
-        height: vw(1);
-        background: $white;
-        transform: scaleX(0);
-        transform-origin: bottom right;
-        transition: transform 0.3s ease-in;
+        display: none;
       }
 
-      &:hover::after {
-        transform: scaleX(1);
-        transform-origin: bottom left;
+      &:hover,
+      &:focus-visible {
+        opacity: 0.5;
       }
     }
 
@@ -1018,14 +1002,6 @@ footer {
 
         @include mobile() {
           margin-top: vw-mobile(28);
-        }
-      }
-
-      // Hover underline: the shared `.link::after` (bottom: 1rem) lands on the
-      // letters at this font size, so drop it clear of the text.
-      .link {
-        &::after {
-          bottom: vw(-6);
         }
       }
     }
@@ -1125,29 +1101,19 @@ footer {
     line-height: 1.2;
     white-space: nowrap;
 
-    // Same hover as the hero secondary CTA (`.banner_cta_secondary`): the underline
-    // is always there and slides out to the right on hover.
+    // Same as webmaffia-v2: no underline. Dimmed until hovered, then it
+    // brightens to white (the footer is dark in light and dark mode alike).
     a {
       position: relative;
       display: inline-block;
       color: #717171;
+      opacity: 0.6;
+      transition: color 0.3s ease, opacity 0.3s ease;
 
-      &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 1px;
-        background: currentColor;
-        transform: scaleX(1);
-        transform-origin: bottom left;
-        transition: transform 0.3s ease-in;
-      }
-
-      &:hover::after {
-        transform: scaleX(0);
-        transform-origin: bottom right;
+      &:hover,
+      &:focus-visible {
+        color: $white;
+        opacity: 1;
       }
     }
 
@@ -1157,10 +1123,6 @@ footer {
 
     @include mobile() {
       font-size: vw-mobile(9.5);
-
-      a {
-        color: #9a9a9a;
-      }
     }
   }
 

@@ -217,25 +217,23 @@ export default function Banner({
           {hasSecondaryCta ? (
             <CtaLink
               href={secondaryCta.href}
-              className={`banner_cta_secondary${secondaryCta.arrow ? " banner_cta_secondary--arrow" : ""}`}
+              className="banner_cta_secondary banner_cta_secondary--arrow"
               {...ctaTarget(secondaryCta.href)}
             >
               {secondaryCta.text}
-              {secondaryCta.arrow ? (
-                <svg
-                  className="banner_cta_arrow"
-                  viewBox="0 0 24 12"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M0 6H22.5M17 0.8L22.7 6L17 11.2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                  />
-                </svg>
-              ) : null}
+              <svg
+                className="banner_cta_arrow"
+                viewBox="0 0 24 12"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M0 6H22.5M17 0.8L22.7 6L17 11.2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+              </svg>
             </CtaLink>
           ) : null}
         </div>

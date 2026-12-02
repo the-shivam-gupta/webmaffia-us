@@ -4,6 +4,11 @@
         @include mobile(){
             margin-bottom: 17.5rem;
         }
+        // Desktop: the banner fills the first screen (viewport height minus the
+        // fixed header), so the services below only appear once you scroll.
+        @media (min-width: 768px){
+            min-height: calc(100svh - #{vw(120)});
+        }
         h1{
             line-height: 1;
         }

@@ -879,25 +879,12 @@ p{
         background: $black;
         border-radius: vw(10);
     }
+    // Links inside paragraphs: no underline; on hover the text just gets lighter.
     a{
-        position: relative;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1.5);
-            background: $black_60;
-            transform: scaleX(0);
-            transform-origin: bottom right;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover{
-            &::after{
-                transform: scaleX(1);
-                transform-origin: bottom left;
-            }
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
         }
     }
     @include mobile(){
@@ -1029,7 +1016,8 @@ p{
             font-size: vw-mobile(13.6);
         }
     }
-    // Underline slides out to the right on hover, same as `.link` (blog_link).
+    // Same as `.services_item_link`: no underline, the text fades on hover and
+    // the arrow (keeps its colour) nudges right. Applies to every banner.
     .banner_cta_secondary{
         position: relative;
         display: inline-block;
@@ -1037,35 +1025,20 @@ p{
         font-size: vw(24);
         line-height: 1.4;
         font-weight: 400;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1);
-            background: $black_60;
-            transform: scaleX(1);
-            transform-origin: bottom left;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
-        }
-        @include mobile(){
-            font-size: vw-mobile(16.8);
-            &::after{
-                height: vw-mobile(0.8);
-            }
-        }
-    }
-    // Text keeps the normal secondary-link look (size, underline); only the
-    // pointed arrow from `.services_item_link` is added, nudging right on hover.
-    .banner_cta_secondary--arrow{
+        transition: color 0.3s ease;
         &::after{
             display: none;
         }
+        &:hover,
+        &:focus-visible{
+            color: $black_60;
+        }
+        @include mobile(){
+            font-size: vw-mobile(16.8);
+        }
+    }
+    .banner_cta_secondary,
+    .banner_cta_secondary--arrow{
         .banner_cta_arrow{
             display: inline-block;
             width: 1em;
@@ -1509,7 +1482,10 @@ h2, .sub_heading{
         opacity: 0.7;
     }
     .work_box .awards_work:hover,
-    .work_box .awards_work:focus{
+    // :focus-visible (not :focus) so a mouse click doesn't leave the card
+    // stuck in its hover state once the pointer moves away; keyboard focus
+    // still reveals the details.
+    .work_box .awards_work:focus-visible{
         img{
             // The logo is large now, so on hover it shrinks and lifts well
             // clear of the details underneath.
@@ -2191,25 +2167,13 @@ h3, .h2{
 
 
 
+// No underline: the text just gets lighter on hover (same as webmaffia-v2).
 .link{
     position: relative;
-    &::after{
-        content: '';
-        position: absolute;
-        width: 100%;
-        left: 0;
-        bottom: 0;
-        height: vw(2);
-        background: $black_60;
-        transform: scaleX(1);
-        transform-origin: bottom left;
-        transition: transform 0.3s ease-in;
-    }
-    &:hover{
-        &::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
-        }
+    transition: opacity 0.3s ease;
+    &:hover,
+    &:focus-visible{
+        opacity: 0.5;
     }
 }
 
@@ -2543,6 +2507,27 @@ h3, .h2{
         .blog_item .blog_para{
             width: auto;
         }
+        // The whole card is one click target: the title link stretches over the
+        // card (image link and text link share the same href), so the gap
+        // between the image and the text is clickable too.
+        .blog_item{
+            position: relative;
+            > div > a::after{
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                width: auto;
+                height: auto;
+                background: none;
+                transform: none;
+            }
+            // The image link sits under the stretched link, so its zoom is
+            // triggered by hovering the card instead.
+            &:hover .blog_item_img{
+                transform: scale(1.1);
+            }
+        }
         // Grayscale until hovered (a tap triggers the hover state on touch screens).
         .blog_item_img{
             filter: grayscale(1);
@@ -2668,26 +2653,14 @@ h3, .h2{
             }
         }
     }
-    // Email link: underline is always shown and slides out to the right on
-    // hover (back in from the left on leave), like the `.link` underline.
+    // Email link: no underline (same as webmaffia-v2); on hover the text just
+    // gets lighter, like the footer links.
     .home_contact_link{
-        position: relative;
         align-self: center;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1);
-            background: currentColor;
-            transform: scaleX(1);
-            transform-origin: bottom left;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
         }
     }
     .home_contact_label{
@@ -2942,48 +2915,47 @@ h3, .h2{
         width: auto;
         margin-top: vw(80);
         gap: vw(40);
-        // Chevron beside each label (v2 got it from Swiper's Navigation module).
-        .slide_cta_icon{
-            width: vw(11);
-            height: vw(20);
-            flex-shrink: 0;
-            @include mobile(){
-                width: vw-mobile(8.8);
-                height: vw-mobile(16);
-            }
-        }
-        // Muted by default, full black on hover with the chevron nudging in
-        // its direction (the underline comes from `.home_wrapper .cta_text`).
+        // Same as webmaffia-v2: the site's thin pointed arrow (the
+        // `pointed_arrow` mask, as on "View all" links) — ← before "Previous"
+        // (the button is row-reverse) and → after "Next". It nudges in its
+        // direction on hover while the text fades like `.services_item_link`.
         .swiper-button-prev,
         .swiper-button-next{
-            color: $black_60;
             // Own colour change only: ignore the shared "View All" text fade.
             -webkit-text-fill-color: currentColor;
+            color: $black;
             transition: color 0.3s ease;
             span{
                 color: inherit;
             }
-            .slide_cta_icon{
+            // The arrow keeps its own (black) colour while the text fades.
+            &::after{
+                @include pointed_arrow;
+                display: inline-block;
+                background-color: $black;
                 transition: transform 0.3s ease;
             }
             &:hover,
             &:focus-visible{
-                color: $black;
+                color: $black_60;
                 -webkit-text-fill-color: currentColor;
             }
         }
-        .swiper-button-prev:hover .slide_cta_icon,
-        .swiper-button-prev:focus-visible .slide_cta_icon{
-            transform: translateX(vw(-7));
+        .swiper-button-prev::after{
+            transform: rotate(180deg);
+        }
+        .swiper-button-prev:hover::after,
+        .swiper-button-prev:focus-visible::after{
+            transform: rotate(180deg) translateX(vw(8));
             @include mobile(){
-                transform: translateX(vw-mobile(-5.6));
+                transform: rotate(180deg) translateX(vw-mobile(6));
             }
         }
-        .swiper-button-next:hover .slide_cta_icon,
-        .swiper-button-next:focus-visible .slide_cta_icon{
-            transform: translateX(vw(7));
+        .swiper-button-next:hover::after,
+        .swiper-button-next:focus-visible::after{
+            transform: translateX(vw(8));
             @include mobile(){
-                transform: translateX(vw-mobile(5.6));
+                transform: translateX(vw-mobile(6));
             }
         }
         @include mobile(){
@@ -2995,10 +2967,6 @@ h3, .h2{
                 font-size: vw-mobile(18);
                 gap: vw-mobile(10);
                 padding: vw-mobile(10) 0;
-            }
-            .slide_cta_icon{
-                width: vw-mobile(11);
-                height: vw-mobile(20);
             }
         }
     }
@@ -3280,5 +3248,44 @@ h3, .h2{
     scroll-margin-top: vw(100);
     @include mobile(){
         scroll-margin-top: vw-mobile(70);
+    }
+}
+
+// "Read more" on the homepage blog cards (same as webmaffia-v2): same look as
+// `.team_link` — no underline, pointed arrow after the label. On hover only the
+// text fades while the arrow nudges right; it also fires when the whole card
+// link is hovered.
+.blog_read_more{
+    display: inline-flex;
+    align-items: center;
+    gap: vw(10);
+    margin-top: vw(30);
+    padding-bottom: vw(6);
+    color: $black;
+    font-size: vw(18);
+    font-weight: $light;
+    letter-spacing: vw(0.5);
+    line-height: 1;
+    transition: -webkit-text-fill-color 0.3s ease;
+    &::after{
+        @include pointed_arrow;
+        transition: transform 0.3s ease;
+    }
+    @include mobile(){
+        gap: vw-mobile(8);
+        margin-top: vw-mobile(20);
+        padding-bottom: vw-mobile(4.8);
+        font-size: vw-mobile(13.6);
+    }
+}
+a:hover .blog_read_more,
+a:focus-visible .blog_read_more{
+    // text-fill-color leaves the currentColor arrow at full strength.
+    -webkit-text-fill-color: color-mix(in srgb, currentColor 55%, transparent);
+    &::after{
+        transform: translateX(vw(6));
+        @include mobile(){
+            transform: translateX(vw-mobile(4.8));
+        }
     }
 }

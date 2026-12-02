@@ -28,7 +28,7 @@ const dictionaries = {
       "Transforming visions into captivating digital landscapes,\nwe crafts tailored solutions that elevate brands and engage\naudiences. With a focus on innovation and precision, we\nbring your online presence to life, delivering seamless user\nexperiences that resonate and inspire.",
     "blog.featuredAlt": "Featured blog post",
     "blog.postAlt": "Blog post",
-    "blog.readMore": "READ MORE",
+    "blog.readMore": "Read more",
 
     "blog.pagination.label": "Blog pagination",
     "blog.pagination.prev": "PREV",

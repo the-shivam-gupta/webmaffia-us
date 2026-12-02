@@ -522,14 +522,6 @@ export function TestimonialsSection({ section, testimonials }) {
           onClick={() => swiperRef.current?.slidePrev()}
         >
           <span>Previous</span>
-          <svg
-            className="slide_cta_icon"
-            viewBox="0 0 27 44"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M0 22L22 0l2.1 2.1L4.2 22l19.9 19.9L22 44 0 22Z" fill="currentColor" />
-          </svg>
         </button>
         <button
           type="button"
@@ -537,14 +529,6 @@ export function TestimonialsSection({ section, testimonials }) {
           onClick={() => swiperRef.current?.slideNext()}
         >
           <span>Next</span>
-          <svg
-            className="slide_cta_icon"
-            viewBox="0 0 27 44"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M27 22L5 44l-2.1-2.1L22.8 22 2.9 2.1 5 0l22 22Z" fill="currentColor" />
-          </svg>
         </button>
       </div>
     </section>
@@ -587,6 +571,7 @@ function BlogsSection({ section, blogs }) {
                     <span>{post.date}</span>
                     <span>{post.readTime}</span>
                   </div>
+                  <span className="blog_read_more">Read more</span>
                 </div>
               </Link>
             </div>

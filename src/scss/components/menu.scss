@@ -49,21 +49,6 @@ header{
         letter-spacing: vw(0.5);
         color: $black;
         padding: vw(8) 0;
-        &::after{
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: vw(2);
-            width: 100%;
-            height: vw(1);
-            background: currentColor;
-            transform: scaleX(0);
-            transform-origin: left center;
-            transition: transform .3s ease;
-        }
-        &:hover::after{
-            transform: scaleX(1);
-        }
     }
     .header_nav_item{
         position: relative;
@@ -390,26 +375,6 @@ header{
                 font-family: inherit;
                 letter-spacing: inherit;
                 text-decoration: none;
-                &::after{
-                    content: '';
-                    position: absolute;
-                    width: 105%;
-                    height: vw(2);
-                    left: vw(-5);
-                    top: 50%;
-                    margin-top: vw(-1);
-                    background: $white;
-                    transform: scaleX(0);
-                    transform-origin: right center;
-                    transition: transform 0.45s ease-in-out;
-                    pointer-events: none;
-                }
-                &:hover{
-                    &::after{
-                        transform: scaleX(1);
-                        transform-origin: left center;
-                    }
-                }
             }
             .menu_btn_toggle{
                 &::after{
@@ -463,24 +428,6 @@ header{
                             position: relative;
                             display: inline-block;
                             color: $white_60;
-                            &::after{
-                                content: '';
-                                position: absolute;
-                                width: 105%;
-                                left: vw(-3);
-                                bottom: 43%;
-                                height: vw(1.5);
-                                background: $white_60;
-                                transform: scaleX(0);
-                                transform-origin: bottom right;
-                                transition: transform 0.3s ease-in;
-                            }
-                            &:hover{
-                                &::after{
-                                    transform: scaleX(1);
-                                    transform-origin: bottom left;
-                                }
-                            }
                         }
                     }
                 }

@@ -46,7 +46,7 @@ export default function BlogListItem({ post, lang = "en", TitleTag = "h2" }) {
               <span>{formatBlogDate(post.date)}</span>
               <span>{post.readTime}</span>
             </div>
-            <span className="link blog_link">{t(lang, "blog.readMore")}</span>
+            <span className="blog_read_more">{t(lang, "blog.readMore")}</span>
           </div>
         </a>
       </div>

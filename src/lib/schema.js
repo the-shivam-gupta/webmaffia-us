@@ -105,8 +105,23 @@ const LOCAL_BUSINESS_SCHEMA = {
   ],
 };
 
+function buildServiceSchema({ name, path, description, dateModified }) {
+  const text = description?.replace(/\s+/g, " ").trim();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    ...(text ? { description: text } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    url: `${SITE_URL}${path}`,
+    provider: { "@type": "Organization", name: "Webmaffia", url: `${SITE_URL}/` },
+    author: { "@type": "Organization", name: "Webmaffia", url: `${SITE_URL}/` },
+  };
+}
+
 export {
   SITE_URL,
+  buildServiceSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
   ORGANIZATION_SCHEMA,

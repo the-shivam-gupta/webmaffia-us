@@ -29,22 +29,12 @@
             color: inherit;
             text-decoration: none;
 
-            &::after{
-                content: "";
-                position: absolute;
-                width: calc(100% - 1rem);
-                left: 0;
-                bottom: -0.2rem;
-                height: 0.1rem;
-                background: currentColor;
-                transform: scaleX(0);
-                transform-origin: bottom right;
-                transition: transform 0.3s ease-in;
-            }
+            // No underline: the text just gets lighter on hover.
+            transition: opacity 0.3s ease;
 
-            &:hover::after{
-                transform: scaleX(1);
-                transform-origin: bottom left;
+            &:hover,
+            &:focus-visible{
+                opacity: 0.5;
             }
         }
     }
@@ -946,9 +936,6 @@ h4{
     @media (hover: hover){
         &:hover{
             transform: translateX(.8rem);
-            .other_services_row_name::after{
-                transform: scaleX(1);
-            }
             .other_services_row_num{
                 color: $black;
             }
@@ -987,23 +974,6 @@ h4{
         font-size: 4.2rem;
         line-height: 1.25;
     }
-    // underline that draws in from the left on hover
-    &::after{
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: -.4rem;
-        width: 100%;
-        height: .15rem;
-        background: currentColor;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform .45s cubic-bezier(.2, .7, .2, 1);
-        @include mobile(){
-            bottom: -.6rem;
-            height: .2rem;
-        }
-    }
 }
 
 // Blogs on service pages (same layout as fe-webmaffia): two plain cards side
@@ -1018,8 +988,23 @@ h4{
         gap: 9.9rem;
     }
     .blog_item{
+        // The whole card is one click target: the title link stretches over the
+        // card (image link and text link share the same href), so the gap
+        // between the image and the text is clickable too. The category badge
+        // (z-index 2) stays clickable above it.
+        position: relative;
         > div{
             padding: 0;
+        }
+        > div > a::after{
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: auto;
+            height: auto;
+            background: none;
+            transform: none;
         }
         .blog_item_img{
             transition: transform 0.3s ease-in;
@@ -1052,6 +1037,12 @@ html.active .service_blogs .other_blogs .blog_item{
     margin-top: vw(120);
     @include mobile(){
         margin-top: vw-mobile(56);
+        // Phones: runs edge to edge like the homepage bar (and v2). The negative
+        // side margins cancel .services_parent's own `margin: 0 8rem` (same rem
+        // value, so it matches exactly). Colours / borders are the shared
+        // .statistics_bar ones, which already have dark-mode rules.
+        margin-left: -8rem;
+        margin-right: -8rem;
     }
     .statistics_grid{
         // One row of equal columns, like the homepage bar, whatever the count.
@@ -1281,5 +1272,189 @@ html.active .service_blogs .other_blogs .blog_item{
     }
     @include mobile(){
         font-size: 3.6rem;
+    }
+}
+
+// "On this page" contents: a small label and one row of short links
+// (ServiceToc.js), placed below the statistics bar. No rules around it, so it
+// doesn't read as a second statistics bar. The section being read is a
+// filled pill (aria-current). rem is only 4px on phones, hence the larger rem
+// values there. Dark mode sets the text colour explicitly.
+.service_detail .service_toc{
+    margin: 10rem 0 14rem;
+    @include mobile(){
+        margin: 14rem 0 20rem;
+    }
+    // Right below the statistics bar, which already leaves its own gap.
+    &.service_toc--after_stats{
+        margin-top: 0;
+    }
+}
+.service_detail .service_toc_title{
+    margin: 0 0 2.2rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    opacity: 1;
+    @include mobile(){
+        margin-bottom: 4.5rem;
+        font-size: 3rem;
+        letter-spacing: 0.6rem;
+    }
+}
+.service_detail .service_toc_list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include mobile(){
+        gap: 2.4rem;
+    }
+    // Pills, same look as the "Our other services" pills (.svc_other_item):
+    // hairline border, fully rounded, fills black on hover and for the section
+    // being read (aria-current). Smaller than those, on purpose.
+    a{
+        display: inline-block;
+        padding: 1.1rem 2.2rem;
+        font-size: 1.8rem;
+        line-height: 1.2;
+        border: .1rem solid #cfcfcf;
+        border-radius: 10rem;
+        color: $black;
+        transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+        @include mobile(){
+            padding: 2rem 3.6rem;
+            font-size: 3.2rem;
+        }
+        &:hover,
+        &:focus-visible,
+        &[aria-current]{
+            background: $black;
+            border-color: $black;
+            color: $white;
+        }
+    }
+}
+html.active .service_detail{
+    .service_toc_title{
+        color: $white;
+    }
+    .service_toc_list a{
+        border-color: rgba($white, 0.3);
+        color: $white;
+        &:hover,
+        &:focus-visible,
+        &[aria-current]{
+            background: $white;
+            border-color: $white;
+            color: $black;
+        }
+    }
+}
+// Clear the fixed header when jumping to a section (e.g. a #link in the URL).
+.service_detail .services_parent section[id]{
+    scroll-margin-top: 14rem;
+    @include mobile(){
+        scroll-margin-top: 30rem;
+    }
+}
+
+// Tool / technology labels are <h3> (they sit right under an <h2>; an <h4>
+// skipped a heading level) but keep the former <h4> look. Prefixed with their
+// containers so they win over the global and scoped h3 rules. Colour comes
+// from the heading colour rules: html.active h3 is already white in dark
+// mode (dark.scss line 4), and .h4 covers the technology labels.
+.service_tools .tools_row .tool_label,
+.technology_items .tool_label{
+    margin: 4rem 0 2.8rem;
+    font-size: 3.8rem;
+    line-height: 1.5;
+    letter-spacing: .8rem;
+    font-weight: 300;
+}
+.service_tools .tools_row .tool_label{
+    width: 45rem;
+    flex-shrink: 0;
+}
+.technology_items .tool_label{
+    width: 28rem;
+    font-size: 4.2rem;
+    line-height: 1.1;
+    @include mobile(){
+        font-size: 4rem;
+    }
+}
+
+
+// Tables written into the CMS rich text (section descriptions and FAQ
+// answers), e.g. a "stage / tools" comparison. Two columns of short facts;
+// wide ones scroll sideways on phones instead of breaking the layout.
+// Cell text is weight 300; headers are only a step darker via opacity.
+.service_detail .service_rich_text,
+.service_detail .team_faq_rich{
+    table{
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 4rem;
+        overflow-x: auto;
+        border-collapse: collapse;
+        @include mobile(){
+            margin-bottom: 6rem;
+        }
+    }
+    caption{
+        padding-bottom: 1.4rem;
+        font-size: 1.6rem;
+        text-align: left;
+        opacity: 0.6;
+        @include mobile(){
+            font-size: 3rem;
+        }
+    }
+    th,
+    td{
+        padding: 1.6rem 2.4rem 1.6rem 0;
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1.4;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        @include mobile(){
+            min-width: 38rem;
+            padding: 3rem 4rem 3rem 0;
+            font-size: 3rem;
+        }
+    }
+    th{
+        font-size: 1.6rem;
+        letter-spacing: 0.2rem;
+        text-transform: uppercase;
+        opacity: 0.6;
+        @include mobile(){
+            font-size: 2.8rem;
+            letter-spacing: 0.4rem;
+        }
+    }
+    td p{
+        margin: 0;
+        font-size: inherit;
+    }
+}
+html.active .service_detail{
+    .service_rich_text,
+    .team_faq_rich{
+        caption,
+        th,
+        td{
+            color: $white;
+        }
+        th,
+        td{
+            border-bottom-color: rgba(255, 255, 255, 0.25);
+        }
     }
 }
